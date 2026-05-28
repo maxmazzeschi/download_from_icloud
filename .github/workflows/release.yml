@@ -38,10 +38,19 @@ jobs:
           default_bump: patch
           tag_prefix: v
 
-      - name: Build executable with PyInstaller
+      - name: Build executables with PyInstaller
         shell: bash
         run: |
           pyinstaller --onefile --name icloud-downloader icloud_downloader.py
+          pyinstaller --onefile --name icloud-dashboard dashboard.py
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $downloaderHash = (Get-FileHash "dist/icloud-downloader.exe" -Algorithm SHA256).Hash.ToLower()
+          $dashboardHash  = (Get-FileHash "dist/icloud-dashboard.exe" -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path "dist/icloud-downloader.exe.sha256" -Value "$downloaderHash  icloud-downloader.exe"
+          Set-Content -Path "dist/icloud-dashboard.exe.sha256" -Value "$dashboardHash  icloud-dashboard.exe"
 
       - name: Create GitHub Release
         id: create_release
@@ -53,5 +62,8 @@ jobs:
             Automated release for commit ${{ github.sha }}
           files: |
             dist/icloud-downloader.exe
+            dist/icloud-dashboard.exe
+            dist/icloud-downloader.exe.sha256
+            dist/icloud-dashboard.exe.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

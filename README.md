@@ -2,6 +2,8 @@
 
 A Python toolkit to download your full iCloud photo/video library locally with resume support, verification, and optional deletion from iCloud.
 
+![Live dashboard preview](docs/images/dashboard-preview.png)
+
 ## What is included
 
 - `icloud_downloader.py`: Main downloader with resume-safe SQLite state.
@@ -9,6 +11,13 @@ A Python toolkit to download your full iCloud photo/video library locally with r
 - `dashboard.py`: Runs a local web app that regenerates report data live and auto-refreshes every 60 seconds.
 - `reset_failed.py`: Utility to reset failed/stuck items back to pending.
 - `requirements.txt`: Python dependencies.
+
+## Release artifacts
+
+The GitHub release workflow builds and publishes:
+
+- `icloud-downloader.exe`
+- `icloud-dashboard.exe`
 
 ## Features
 
